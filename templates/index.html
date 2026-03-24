@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Manager Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <style>
+        /* Basic table styling for readability */
+        table { border-collapse: collapse; width: 100%; max-width: 600px; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>Project Manager Simulator</h1>
+    <p>Welcome, {{ user.username }}! | <a href="/logout">Logout</a></p>
+    
+    <h2>Projects Table</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Budget</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for project in projects %}
+            <tr>
+                <td>{{ project.id }}</td>
+                <td>{{ project.title }}</td>
+                <td>${{ project.budget }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No projects found in the database.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Tasks Table</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Description</th>
+                <th>Project ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.id }}</td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.project_id }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No tasks found in the database.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Users Table</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.password }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No users found in the database.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <script src="{{ url_for('static', path='script.js') }}"></script>
+</body>
+</html>
